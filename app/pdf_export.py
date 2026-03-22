@@ -597,7 +597,7 @@ class PDFExporter:
             height = bounds[3] - bounds[1]
             qr_drawing = Drawing(qr_size, qr_size, transform=[qr_size / width, 0, 0, qr_size / height, 0, 0])
             qr_drawing.add(qr_widget)
-            story.append(Paragraph("<b>QR unique de la liste</b>", styles["Normal"]))
+            story.append(Paragraph("<b></b>", styles["Normal"]))
             story.append(qr_drawing)
             story.append(Spacer(1, 0.12 * inch))
             story.append(

@@ -31,7 +31,7 @@ class Config:
     # Seuils par classe: baisser pour détecter glasses/boots à faible niveau
     CLASS_CONF_THRESHOLDS = {
         'glasses': 0.02,
-        'boots': 0.05,
+        'boots': 0.1,
         'helmet': 0.1,
         'vest': 0.1,
         'person': 0.1,
