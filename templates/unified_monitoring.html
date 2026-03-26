@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard Unifié - EPI Detection v2.0{% endblock %}
+{% block title %}Dashboard Unifie - EPI Detection v2.0{% endblock %}
 
 {% block extra_css %}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
     <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css">
     <style>
-        /* Variables CSS personnalisées */
+        /* Variables CSS personnalisees */
         .header {
             background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
             color: white;
@@ -681,13 +681,13 @@
 
             <!-- Arduino Quick Controls (added by integration script) -->
             <div class="card" style="margin-bottom: 30px; border-left: 4px solid #3b82f6;">
-                <h3>🤖  Arduino</h3>
+                <h3>Arduino</h3>
             
                 <div class="arduino-controls" style="display: flex; flex-direction: column; gap: 15px;">
                 
                     <!-- Status -->
                     <div>
-                        <label>État:</label>
+                        <label>Etat:</label>
                         <span id="arduino-status-indicator" 
                               style="display: inline-block; width: 12px; height: 12px; 
                                      border-radius: 50%; background: red; margin-left: 10px;"></span>
@@ -710,30 +710,30 @@
 
             <!-- SECTION 1: Arduino / IoT Dashboard -->
         <div class="card" style="margin-bottom: 30px;">
-            <h2 class="card-title">⚙️ Arduino  - Système EPI Detection</h2>
+            <h2 class="card-title">Arduino - Systeme EPI Detection</h2>
             
             <!-- Capteurs IoT -->
             <div style="margin-bottom: 25px;">
-                <h3 style="color: #667eea; font-size: 1.1em; margin-bottom: 15px;">📊 Statistiques</h3>
+                <h3 style="color: #667eea; font-size: 1.1em; margin-bottom: 15px;">Statistiques</h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
                     <div style="background: rgba(16, 185, 129, 0.1); border-radius: 8px; padding: 15px; border-left: 4px solid #10b981;">
-                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">👷 Travailleurs en zone</div>
+                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">Travailleurs en zone</div>
                         <div style="font-size: 2em; font-weight: bold; color: #10b981;" id="workers-count">0</div>
                     </div>
                     <div style="background: rgba(249, 115, 22, 0.1); border-radius: 8px; padding: 15px; border-left: 4px solid #f97316;">
-                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">🪖 Casques détectés</div>
+                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">Casques detectes</div>
                         <div style="font-size: 2em; font-weight: bold; color: #f97316;" id="helmets-arduino">0</div>
                     </div>
                     <div style="background: rgba(59, 130, 246, 0.1); border-radius: 8px; padding: 15px; border-left: 4px solid #3b82f6;">
-                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">🟧 Gilets détectés</div>
+                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">Gilets detectes</div>
                         <div style="font-size: 2em; font-weight: bold; color: #3b82f6;" id="vests-arduino">0</div>
                     </div>
                     <div style="background: rgba(6, 182, 212, 0.1); border-radius: 8px; padding: 15px; border-left: 4px solid #06b6d4;">
-                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">👓 Lunettes détectées</div>
+                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">Lunettes detectees</div>
                         <div style="font-size: 2em; font-weight: bold; color: #06b6d4;" id="glasses-arduino">0</div>
                     </div>
                     <div style="background: rgba(139, 92, 246, 0.1); border-radius: 8px; padding: 15px; border-left: 4px solid #8b5cf6;">
-                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">📊 Taux de conformité</div>
+                        <div style="font-size: 0.9em; color: #999; margin-bottom: 5px;">Taux de conformite</div>
                         <div style="font-size: 2em; font-weight: bold; color: #8b5cf6;" id="compliance-rate-arduino">0%</div>
                     </div>
                 </div>
@@ -741,35 +741,41 @@
 
             <!-- LED Status Display -->
             <div>
-                <h3 style="color: #667eea; font-size: 1.1em; margin-bottom: 15px;">💡 État des LEDs & Buzzer </h3>
+                <h3 style="color: #667eea; font-size: 1.1em; margin-bottom: 15px;">Etat des LEDs & Buzzer</h3>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
                     <div style="background: rgba(16, 185, 129, 0.15); border-radius: 8px; padding: 20px; border: 2px solid #10b981; text-align: center;">
-                        <div style="font-size: 3em; margin-bottom: 10px;" id="led-green-indicator">⚫</div>
-                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">🟢 LED Verte</div>
-                        <div style="font-size: 0.85em; color: #666;">(Conformité ≥ 50%)</div>
+                        <div style="font-size: 3em; margin-bottom: 10px;" id="led-green-indicator">&#9899;</div>
+                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">LED Verte</div>
+                        <div style="font-size: 0.85em; color: #666;">(Conformite &ge; 80%)</div>
                         <div style="font-size: 0.75em; color: #999; margin-top: 8px; font-family: monospace;">Pin 4</div>
                     </div>
+                    <div style="background: rgba(245, 158, 11, 0.15); border-radius: 8px; padding: 20px; border: 2px solid #f59e0b; text-align: center;">
+                        <div style="font-size: 3em; margin-bottom: 10px;" id="led-yellow-indicator">&#9899;</div>
+                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">LED Jaune</div>
+                        <div style="font-size: 0.85em; color: #666;">(60% &le; Conformite &lt; 80%)</div>
+                        <div style="font-size: 0.75em; color: #999; margin-top: 8px; font-family: monospace;">Pin 3</div>
+                    </div>
                     <div style="background: rgba(239, 68, 68, 0.15); border-radius: 8px; padding: 20px; border: 2px solid #ef4444; text-align: center;">
-                        <div style="font-size: 3em; margin-bottom: 10px;" id="led-red-indicator">⚫</div>
-                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">🔴 LED Rouge</div>
-                        <div style="font-size: 0.85em; color: #666;">(Conforme < 50%)</div>
+                        <div style="font-size: 3em; margin-bottom: 10px;" id="led-red-indicator">&#9899;</div>
+                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">LED Rouge</div>
+                        <div style="font-size: 0.85em; color: #666;">(Conformite &lt; 60%)</div>
                         <div style="font-size: 0.75em; color: #999; margin-top: 8px; font-family: monospace;">Pin 5</div>
                     </div>
                     <div style="background: rgba(59, 130, 246, 0.15); border-radius: 8px; padding: 20px; border: 2px solid #3b82f6; text-align: center;">
-                        <div style="font-size: 3em; margin-bottom: 10px;" id="buzzer-indicator">🔇</div>
-                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">🔊 Buzzer</div>
-                        <div style="font-size: 0.85em; color: #666;">(Alerte active)</div>
-                        <div style="font-size: 0.75em; color: #999; margin-top: 8px; font-family: monospace;">Pin 6</div>
+                        <div style="font-size: 3em; margin-bottom: 10px;" id="buzzer-indicator">&#128263;</div>
+                        <div style="font-size: 0.95em; color: #999; margin-bottom: 5px;">Buzzer</div>
+                        <div style="font-size: 0.85em; color: #666;">(Actif si conformite &lt; 60%)</div>
+                        <div style="font-size: 0.75em; color: #999; margin-top: 8px; font-family: monospace;">Pin 9</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- SECTION 2: Caméra & Détections (3 colonnes) -->
+        <!-- SECTION 2: Camera & Detections (3 colonnes) -->
         <div class="unified-layout">
-            <!-- COLONNE 1: Caméra en Direct -->
+            <!-- COLONNE 1: Camera en Direct -->
             <div class="card">
-                <h2 class="card-title">📹Caméra </h2>
+                <h2 class="card-title">Camera</h2>
                 <div class="camera-feed" id="camera-feed">
                     <video id="video-feed" width="100%" height="100%" autoplay playsinline></video>
                     <canvas id="overlay-canvas" style="position:absolute; left:0; top:0; pointer-events:none;"></canvas>
@@ -786,19 +792,19 @@
                 <div class="controls">
                     <button class="btn btn-primary" id="start-camera-btn">Demarrer Webcam</button>
                     <button class="btn btn-secondary" id="stop-camera-btn" disabled>Arreter</button>
-                    <button class="btn btn-secondary" id="snapshot-btn">📸 Capture</button>
+                    <button class="btn btn-secondary" id="snapshot-btn">Capture</button>
                 </div>
                 <div id="camera-alerts"></div>
             </div>
 
-            <!-- COLONNE 2: Détections en Temps Réel -->
+            <!-- COLONNE 2: Detections en Temps Reel -->
             <div class="card">
                 <h2 class="card-title">Detections en Temps Reel</h2>
                 <div style="margin-bottom: 15px;">
                     <label for="detection-mode-select" style="display: block; margin-bottom: 8px; font-weight: 500; color: #667eea;">Mode de Detection:</label>
                     <select id="detection-mode-select" style="width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; background: white; font-size: 0.95em;">
                         <option value="standard">Standard (Rapide)</option>
-                        <option value="ensemble">Ensemble (Précis)</option>
+                        <option value="ensemble">Ensemble (Precis)</option>
                     </select>
                 </div>
                 <div style="margin-bottom: 15px;">
@@ -807,31 +813,31 @@
                         <input type="range" id="detection-interval-slider" min="1" max="60" value="10" style="flex: 1; cursor: pointer;">
                         <span id="detection-interval-value" style="padding: 6px 12px; background: #667eea; color: rgb(209, 27, 27); border-radius: 6px; font-weight: bold; min-width: 60px; text-align: center;">10s</span>
                     </div>
-                    <div style="font-size: 0.85em; color: #999; margin-top: 6px;">Détections toutes les X secondes (1-60s)</div>
+                    <div style="font-size: 0.85em; color: #999; margin-top: 6px;">Detections toutes les X secondes (1-60s)</div>
                 </div>
                 <div class="metrics-grid">
                     <div class="metric">
                         <div class="metric-value" id="person-count">0</div>
-                        <div class="metric-label">Personnes 👤</div>
+                        <div class="metric-label">Personnes</div>
                     </div>
                     <div class="metric">
                         <div class="metric-value" id="helmet-count">0</div>
-                        <div class="metric-label">Casques 🪖</div>
+                        <div class="metric-label">Casques</div>
                     </div>
                     <div class="metric">
                         <div class="metric-value" id="vest-count">0</div>
-                        <div class="metric-label">Gilets 🟧</div>
+                        <div class="metric-label">Gilets</div>
                     </div>
                     <div class="metric">
                         <div class="metric-value" id="glasses-count">0</div>
-                        <div class="metric-label">Lunettes 👓</div>
+                        <div class="metric-label">Lunettes</div>
                     </div>
                     <div class="metric">
                         <div class="metric-value" id="boots-count">0</div>
-                        <div class="metric-label">Bottes 👢</div>
+                        <div class="metric-label">Bottes</div>
                     </div>
                 </div>
-                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #667eea; font-size: 1.1em;">Détections Récentes:</h3>
+                <h3 style="margin-top: 20px; margin-bottom: 10px; color: #667eea; font-size: 1.1em;">Detections recentes:</h3>
                 <div class="detection-list" id="detections-list"></div>
             </div>
 
@@ -841,12 +847,12 @@
                 <div class="card">
                     <h2 class="card-title">Alertes Actives</h2>
                     <div class="audio-controls">
-                        <span>🔊 Audio:</span>
+                        <span>Audio:</span>
                         <label class="toggle-switch">
                             <input type="checkbox" id="audio-alerts" checked>
                             <span class="slider"></span>
                         </label>
-                        <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.9em;" id="test-alert-btn">Test 🔊</button>
+                        <button class="btn btn-primary" style="padding: 6px 12px; font-size: 0.9em;" id="test-alert-btn">Test audio</button>
                     </div>
                     <div id="alerts-list" class="detection-list"></div>
                     <button class="btn btn-secondary" id="clear-alerts-btn" style="width: 100%; margin-top: 10px;">Effacer Alertes</button>
@@ -854,7 +860,7 @@
 
                 <!-- Section Stats -->
                 <div class="card" style="margin-top: 20px;">
-                    <h2 class="card-title">📊 Statistiques en Temps Réel</h2>
+                    <h2 class="card-title">Statistiques en Temps Reel</h2>
                     <div class="metrics-grid" style="grid-template-columns: repeat(2, 1fr);">
                         <div class="metric" style="font-size: 0.9em;">
                             <div class="metric-value" style="font-size: 1.5em;" id="fps-value">0</div>
@@ -862,7 +868,7 @@
                         </div>
                         <div class="metric" style="font-size: 0.9em;">
                             <div class="metric-value" style="font-size: 1.5em;" id="inference-time">0ms</div>
-                            <div class="metric-label">Inférence</div>
+                            <div class="metric-label">Inference</div>
                         </div>
                         <div class="metric" style="font-size: 0.9em;">
                             <div class="metric-value" style="font-size: 1.5em;" id="confidence-avg">0%</div>
@@ -894,7 +900,7 @@
 
     <!-- SECTION 5: Presence quotidienne (re-identification + CRUD manuel) -->
     <div class="card" style="margin-top: 20px;">
-        <h2 class="card-title">📅 Présence Quotidienne </h2>
+        <h2 class="card-title">Presence Quotidienne</h2>
         <div class="attendance-toolbar">
             <input type="date" id="attendance-date-filter" class="form-control" style="max-width: 220px;">
             <!-- <select id="attendance-person-filter" class="form-select" style="max-width: 260px;">
@@ -907,7 +913,7 @@
             </select> -->
             <!-- <button class="btn btn-primary" id="attendance-refresh-btn">Actualiser</button> -->
             <button class="btn btn-secondary" id="attendance-add-person-btn">+ Personne</button>
-            <button class="btn btn-secondary" id="attendance-add-btn">+ Présence manuelle</button>
+            <button class="btn btn-secondary" id="attendance-add-btn">+ Presence manuelle</button>
             <button class="btn btn-secondary" id="attendance-print-list-btn">Imprimer liste</button>
             <!-- <button class="btn btn-secondary" id="attendance-export-csv-btn">Export CSV</button> -->
         </div>
@@ -934,7 +940,7 @@
                         <input id="attendance-date" type="date" class="form-control">
                     </div>
                     <div class="mb-2">
-                        <label class="form-label">Heure entrée</label>
+                        <label class="form-label">Heure entree</label>
                         <input id="attendance-first" type="datetime-local" class="form-control">
                     </div>
                     <div class="mb-2">
@@ -1353,7 +1359,7 @@
         }
 
 
-        // ===== Mise ? Jour du Temps =====
+        // ===== Mise a jour du temps =====
         setInterval(() => {
             const now = new Date();
             const lastUpdateEl = document.getElementById('last-update');
@@ -1367,26 +1373,26 @@
             if (uptimeEl) uptimeEl.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
         }, 1000);
 
-        // ===== Simulation Détections =====
+        // ===== Simulation Detections =====
         // Couleurs et labels pour chaque classe
         const CLASS_STYLES = {
-            'helmet': { color: '#10b981', label: 'Casque', emoji: '🪖' },
-            'vest': { color: '#f97316', label: 'Gilet', emoji: '🟧' },
-            'glasses': { color: '#06b6d4', label: 'Lunettes', emoji: '👓' },
-            'person': { color: '#6366f1', label: 'Personne', emoji: '👤' },
-            'boots': { color: '#8b5cf6', label: 'Bottes', emoji: '👢' },
-            'unknown': { color: '#ffffff', label: 'Inconnu', emoji: '❓' }
+            'helmet': { color: '#10b981', label: 'Casque', emoji: '\u26D1' },
+            'vest': { color: '#f97316', label: 'Gilet', emoji: '\uD83E\uDDBA' },
+            'glasses': { color: '#06b6d4', label: 'Lunettes', emoji: '\uD83D\uDC53' },
+            'person': { color: '#6366f1', label: 'Personne', emoji: '\uD83D\uDC64' },
+            'boots': { color: '#8b5cf6', label: 'Bottes', emoji: '\uD83D\uDC62' },
+            'unknown': { color: '#ffffff', label: 'Inconnu', emoji: '?' }
         };
 
         function drawDetections(detections) {
             const video = document.getElementById('video-feed');
             const canvas = document.getElementById('overlay-canvas');
             if (!canvas || !video) {
-                console.error('? Canvas ou Video non trouvés!', { canvas: !!canvas, video: !!video });
+                console.error('Canvas ou video non trouves!', { canvas: !!canvas, video: !!video });
                 return;
             }
 
-            console.log('✅ drawDetections() APPELÉE avec:', detections.length, 'détections');
+            console.log('drawDetections() appelee avec:', detections.length, 'detections');
 
             // 🔴 IMPORTANT: Synchroniser canvas avec dimensions vidéo visibles
             const rect = video.getBoundingClientRect();
@@ -1396,7 +1402,7 @@
             
             console.log('[DEBUG] Canvas dimensions:', canvas.width, '?', canvas.height);
             
-            // Ne pas réappliquer le style ? chaque fois (fait une fois au démarrage)
+            // Ne pas reappliquer le style a chaque fois (fait une fois au demarrage)
             if (!canvas.style.position || canvas.style.position !== 'absolute') {
                 canvas.style.position = 'absolute';
                 canvas.style.left = '0px';
@@ -1404,28 +1410,28 @@
                 canvas.style.zIndex = '10';
                 canvas.style.pointerEvents = 'none';
                 canvas.style.border = '2px solid red';  // DEBUG: Bordure rouge pour voir le canvas
-                console.log('🔴 Canvas styling appliqué (avec bordure debug)');
+                console.log('Canvas styling applique (avec bordure debug)');
             }
 
             const ctx = canvas.getContext('2d');
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Si aucune détection, afficher message discret
+            // Si aucune detection, afficher un message discret
             if (!detections || detections.length === 0) {
                 console.log('[INFO] Aucune detection a afficher');
                 ctx.fillStyle = 'rgba(200, 200, 200, 0.5)';
                 ctx.font = '14px Arial';
-                ctx.fillText('✓ En attente de détections...', 15, 35);
+                ctx.fillText('En attente de detections...', 15, 35);
                 return;
             }
 
-            console.log('🎯 Affichage', detections.length, 'détections');
+            console.log('Affichage', detections.length, 'detections');
 
-            // 🎯 Obtenir les vraies dimensions vidéo
+            // Obtenir les vraies dimensions video
             const videoWidth = video.videoWidth || canvas.width;
             const videoHeight = video.videoHeight || canvas.height;
             
-            console.log('📹 Vidéo dimensions:', videoWidth, '×', videoHeight);
+            console.log('Video dimensions:', videoWidth, 'x', videoHeight);
             
             // Gestion du ratio d'aspect
             let displayWidth = canvas.width;
@@ -1727,30 +1733,9 @@
                 safeSetText('vests-arduino', stats.with_vest || 0);
                 safeSetText('glasses-arduino', stats.with_glasses || 0);
                 safeSetText('compliance-rate-arduino', (stats.compliance_rate || 0).toFixed(0) + '%');
-                
-                // Mettre ? jour les LEDs Arduino en fonction du taux de conformité
                 const complianceRate = stats.compliance_rate || 0;
-                const ledGreenEl = document.getElementById('led-green-indicator');
-                const ledRedEl = document.getElementById('led-red-indicator');
-                const buzzerEl = document.getElementById('buzzer-indicator');
-                
-                if (stats.total_persons === 0) {
-                    // Aucun travailleur: LEDs éteintes
-                    if (ledGreenEl) ledGreenEl.textContent = '⚫';
-                    if (ledRedEl) ledRedEl.textContent = '⚫';
-                    if (buzzerEl) buzzerEl.textContent = '🔇';
-                } else if (complianceRate >= 50) {
-                    // Conformité ≥ 50%: LED verte allumée
-                    if (ledGreenEl) ledGreenEl.textContent = '🟢';
-                    if (ledRedEl) ledRedEl.textContent = '⚫';
-                    if (buzzerEl) buzzerEl.textContent = '🔇';
-                } else {
-                    // Conformité < 50%: LED rouge allumée + buzzer
-                    if (ledGreenEl) ledGreenEl.textContent = '⚫';
-                    if (ledRedEl) ledRedEl.textContent = '🔴';
-                    if (buzzerEl) buzzerEl.textContent = '🔊';
-                }
-                
+                updateArduinoIndicators(complianceRate, stats.total_persons || 0);
+
                 // Mettre ? jour les statistiques
 	                safeSetText('fps-value', (1000 / (stats.total_ms || 33)).toFixed(1));
 	                safeSetText('inference-time', (stats.inference_ms || 0).toFixed(0) + 'ms');
@@ -2371,23 +2356,29 @@
 
         updateUI() {
             const compliance = this.metrics.compliance || 0;
-            
-            // LEDs
-            const greenIndicator = document.getElementById('led-green-indicator');
-            if (greenIndicator) {
-                greenIndicator.textContent = compliance >= 80 ?'🟢' : '⚫';
-            }
-            
-            const redIndicator = document.getElementById('led-red-indicator');
-            if (redIndicator) {
-                redIndicator.textContent = compliance < 80 ?'🔴' : '⚫';
-            }
-            
-            const buzzerIndicator = document.getElementById('buzzer-indicator');
-            if (buzzerIndicator) {
-                buzzerIndicator.textContent = compliance < 60 ?'🔊' : '🔇';
-            }
+            const workerCount = this.metrics.workers || this.metrics.total_persons || Number(document.getElementById('workers-count')?.textContent || 0);
+            updateArduinoIndicators(compliance, workerCount);
         }
+    }
+
+    function updateArduinoIndicators(complianceRate, totalWorkers) {
+        const greenIndicator = document.getElementById('led-green-indicator');
+        const yellowIndicator = document.getElementById('led-yellow-indicator');
+        const redIndicator = document.getElementById('led-red-indicator');
+        const buzzerIndicator = document.getElementById('buzzer-indicator');
+
+        if (!totalWorkers) {
+            if (greenIndicator) greenIndicator.textContent = '\u26ab';
+            if (yellowIndicator) yellowIndicator.textContent = '\u26ab';
+            if (redIndicator) redIndicator.textContent = '\u26ab';
+            if (buzzerIndicator) buzzerIndicator.textContent = '\ud83d\udd07';
+            return;
+        }
+
+        if (greenIndicator) greenIndicator.textContent = complianceRate >= 80 ? '\uD83D\uDFE2' : '\u26AB';
+        if (yellowIndicator) yellowIndicator.textContent = complianceRate >= 60 && complianceRate < 80 ? '\uD83D\uDFE1' : '\u26AB';
+        if (redIndicator) redIndicator.textContent = complianceRate < 60 ? '\ud83d\udd34' : '\u26ab';
+        if (buzzerIndicator) buzzerIndicator.textContent = complianceRate < 60 ? '\ud83d\udd0a' : '\ud83d\udd07';
     }
 
     const arduinoManager = new ArduinoManager('COM3');

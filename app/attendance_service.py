@@ -3,7 +3,7 @@ from typing import Iterable, Optional, Tuple
 
 import numpy as np
 
-from app.database_unified import AttendanceLog, AttendanceRecord, PersonIdentity, TIMEZONE_OFFSET
+from app.database_unified import AttendanceLog, AttendanceRecord, PersonIdentity, Worker, TIMEZONE_OFFSET
 from config import config
 
 
@@ -111,6 +111,37 @@ def upsert_daily_attendance(
     return attendance
 
 
+def ensure_worker_profile(
+    db_session,
+    person: Optional[PersonIdentity],
+    full_name: Optional[str] = None,
+    job_title: Optional[str] = None,
+):
+    if person is None or person.id is None:
+        return None
+
+    worker = Worker.query.filter_by(person_identity_id=person.id).first()
+    preferred_name = (person.full_name or full_name or f"Person {person.id}").strip()
+
+    if worker is None:
+        worker = Worker(
+            person_identity_id=person.id,
+            name=preferred_name,
+            role=(person.job_title or job_title or None),
+            is_active=bool(person.is_active),
+        )
+        db_session.add(worker)
+        db_session.flush()
+        return worker
+
+    if (not worker.name) and preferred_name:
+        worker.name = preferred_name
+    if (not worker.role) and (person.job_title or job_title):
+        worker.role = person.job_title or job_title
+    worker.is_active = bool(person.is_active)
+    return worker
+
+
 def process_face_detection(
     db_session,
     embedding: np.ndarray,
@@ -164,6 +195,13 @@ def process_face_detection(
     if source == "AUTO":
         person.manual_presence_today = True
 
+    ensure_worker_profile(
+        db_session=db_session,
+        person=person,
+        full_name=full_name,
+        job_title=person.job_title,
+    )
+
     attendance = upsert_daily_attendance(
         db_session=db_session,
         person_id=person.id,
@@ -207,4 +245,10 @@ def create_person_with_placeholder_embedding(
     db_session.flush()
     if not person.qr_code_data:
         person.qr_code_data = f"EPI-PER-{person.uuid}"
+    ensure_worker_profile(
+        db_session=db_session,
+        person=person,
+        full_name=full_name,
+        job_title=job_title,
+    )
     return person

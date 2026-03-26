@@ -573,6 +573,13 @@ class Worker(db.Model):
     __tablename__ = 'workers'
     
     id = db.Column(db.Integer, primary_key=True)
+    person_identity_id = db.Column(
+        db.Integer,
+        db.ForeignKey('person_identities.id', ondelete='SET NULL'),
+        unique=True,
+        nullable=True,
+        index=True,
+    )
     name = db.Column(db.String(100), nullable=False)
     badge_id = db.Column(db.String(50), unique=True)
     department = db.Column(db.String(100))
@@ -585,6 +592,8 @@ class Worker(db.Model):
     
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    person_identity = db.relationship('PersonIdentity', backref=db.backref('worker_profile', uselist=False), lazy=True)
     
     def __repr__(self):
         return f'<Worker {self.name}>'
@@ -592,6 +601,9 @@ class Worker(db.Model):
     def to_dict(self):
         return {
             'id': self.id,
+            'person_identity_id': self.person_identity_id,
+            'person_full_name': self.person_identity.full_name if self.person_identity else None,
+            'person_uuid': self.person_identity.uuid if self.person_identity else None,
             'name': self.name,
             'badge_id': self.badge_id,
             'department': self.department,

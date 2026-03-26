@@ -71,6 +71,7 @@ TABLE_CONFIG = {
     "workers": {
         "model": Worker,
         "fields": [
+            "person_identity_id",
             "name",
             "badge_id",
             "department",
@@ -79,6 +80,7 @@ TABLE_CONFIG = {
             "compliance_score",
             "is_active",
         ],
+        "extra_columns": ["person_full_name", "person_uuid"],
     },
     "notification_recipients": {
         "model": NotificationRecipient,
@@ -135,6 +137,7 @@ TABLE_CONFIG = {
             "created_at",
             "updated_at",
         ],
+        "extra_columns": ["worker_name", "identity_photo_path", "person_identity_id"],
     },
     "person_identities": {
         "model": PersonIdentity,
@@ -145,6 +148,7 @@ TABLE_CONFIG = {
             "created_at",
             "updated_at",
         ],
+        "extra_columns": ["worker_profile_id", "worker_badge_id", "worker_department", "worker_role"],
     },
     "attendance_records": {
         "model": AttendanceRecord,
@@ -211,9 +215,24 @@ def _row_to_dict(instance):
     data = {}
     for col in inspect(instance.__class__).columns:
         col_name = col.name
-        if col_name == "password_hash":
+        if col_name in {"password_hash", "face_embedding"}:
             continue
         data[col_name] = _serialize_value(getattr(instance, col_name))
+    if isinstance(instance, Worker):
+        data["person_full_name"] = instance.person_identity.full_name if instance.person_identity else None
+        data["person_uuid"] = instance.person_identity.uuid if instance.person_identity else None
+    elif isinstance(instance, PersonIdentity):
+        worker = getattr(instance, "worker_profile", None)
+        data["worker_profile_id"] = worker.id if worker else None
+        data["worker_badge_id"] = worker.badge_id if worker else None
+        data["worker_department"] = worker.department if worker else None
+        data["worker_role"] = worker.role if worker else None
+    elif isinstance(instance, DailyPresence):
+        worker = getattr(instance, "worker", None)
+        person = worker.person_identity if worker and getattr(worker, "person_identity", None) else None
+        data["worker_name"] = worker.name if worker else None
+        data["person_identity_id"] = person.id if person else None
+        data["identity_photo_path"] = person.identity_photo_path if person else None
     return data
 
 
@@ -392,6 +411,13 @@ def _migrate_admin_tables_if_needed():
         },
     )
 
+    ensure_table_columns(
+        "workers",
+        {
+            "person_identity_id": "INTEGER NULL",
+        },
+    )
+
     # Populate username for legacy rows to keep login and CRUD consistent.
     try:
         db.session.execute(
@@ -402,6 +428,32 @@ def _migrate_admin_tables_if_needed():
             )
         )
         db.session.commit()
+    except Exception:
+        db.session.rollback()
+
+    # Backfill worker profiles for already-identified persons.
+    try:
+        linked_person_ids = {
+            row[0]
+            for row in db.session.query(Worker.person_identity_id)
+            .filter(Worker.person_identity_id.isnot(None))
+            .all()
+        }
+        persons_query = PersonIdentity.query
+        if linked_person_ids:
+            persons_query = persons_query.filter(PersonIdentity.id.notin_(linked_person_ids))
+        persons_without_worker = persons_query.limit(500).all()
+        for person in persons_without_worker:
+            db.session.add(
+                Worker(
+                    person_identity_id=person.id,
+                    name=person.full_name or f"Person {person.id}",
+                    role=person.job_title,
+                    is_active=bool(person.is_active),
+                )
+            )
+        if persons_without_worker:
+            db.session.commit()
     except Exception:
         db.session.rollback()
 
@@ -488,11 +540,11 @@ def admin_tables():
     metadata = []
     for table_name, cfg in TABLE_CONFIG.items():
         model = cfg["model"]
-        columns = [c.name for c in inspect(model).columns if c.name != "password_hash"]
+        columns = [c.name for c in inspect(model).columns if c.name not in {"password_hash", "face_embedding"}]
         metadata.append(
             {
                 "table": table_name,
-                "columns": columns,
+                "columns": columns + cfg.get("extra_columns", []),
                 "fields": cfg["fields"],
             }
         )

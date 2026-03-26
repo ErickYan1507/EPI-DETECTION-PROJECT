@@ -119,24 +119,104 @@
         margin-bottom: 0.8rem;
     }
 
-    .attendance-section {
-        margin-top: 1rem;
-        padding: 1rem;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.04);
-    }
+	    .attendance-section {
+	        margin-top: 1rem;
+	        padding: 1rem;
+	        border: 1px solid rgba(255, 255, 255, 0.16);
+	        border-radius: 14px;
+	        background: rgba(255, 255, 255, 0.04);
+	    }
 
-    @media (max-width: 992px) {
-        .admin-shell {
-            grid-template-columns: 1fr;
-        }
-        .admin-sidebar {
-            position: static;
-            max-height: none;
-        }
-    }
-</style>
+	    .section-caption {
+	        color: var(--text-secondary);
+	        margin: 0.3rem 0 0;
+	        font-size: 0.92rem;
+	    }
+
+	    .toolbar-actions {
+	        display: flex;
+	        gap: 0.5rem;
+	        flex-wrap: wrap;
+	        align-items: center;
+	        justify-content: flex-end;
+	    }
+
+	    .record-modal-layout,
+	    .attendance-modal-layout {
+	        display: grid;
+	        grid-template-columns: 220px minmax(0, 1fr);
+	        gap: 1rem;
+	        align-items: start;
+	    }
+
+	    .record-preview {
+	        border: 1px solid rgba(255, 255, 255, 0.16);
+	        border-radius: 14px;
+	        padding: 0.75rem;
+	        background: rgba(255, 255, 255, 0.04);
+	    }
+
+	    .record-preview.empty {
+	        display: none;
+	    }
+
+	    .record-preview img {
+	        width: 100%;
+	        max-height: 260px;
+	        object-fit: cover;
+	        border-radius: 12px;
+	        display: block;
+	        background: rgba(0, 0, 0, 0.2);
+	    }
+
+	    .record-preview-meta {
+	        margin-top: 0.65rem;
+	        font-size: 0.85rem;
+	        color: var(--text-secondary);
+	        word-break: break-word;
+	    }
+
+	    @media (max-width: 992px) {
+	        .admin-shell {
+	            grid-template-columns: 1fr;
+	        }
+	        .admin-sidebar {
+	            position: static;
+	            max-height: none;
+	        }
+	    }
+
+	    @media (max-width: 768px) {
+	        .admin-main,
+	        .admin-sidebar {
+	            padding: 0.85rem;
+	        }
+
+	        .admin-toolbar {
+	            align-items: stretch;
+	        }
+
+	        .admin-toolbar h3,
+	        .admin-toolbar > div:first-child {
+	            width: 100%;
+	        }
+
+	        .toolbar-actions,
+	        .export-controls {
+	            width: 100%;
+	        }
+
+	        .toolbar-actions .btn,
+	        .export-controls .form-control {
+	            flex: 1 1 140px;
+	        }
+
+	        .record-modal-layout,
+	        .attendance-modal-layout {
+	            grid-template-columns: 1fr;
+	        }
+	    }
+	</style>
 {% endblock %}
 
 {% block content %}
@@ -155,8 +235,11 @@
     <div class="admin-main glass-card">
         <div id="genericCrudSection">
         <div class="admin-toolbar">
-            <h3 id="currentTableTitle"><i class="fas fa-table me-2"></i>Table</h3>
-            <div class="d-flex gap-2">
+            <div>
+                <h3 id="currentTableTitle"><i class="fas fa-table me-2"></i>Table</h3>
+                <p class="section-caption" id="currentTableCaption">Gestion CRUD responsive avec les styles existants.</p>
+            </div>
+            <div class="toolbar-actions">
                 <span class="badge text-bg-info align-self-center">Connecté: {{ admin_username }}</span>
                 <button id="btnCreate" class="btn btn-success btn-sm"><i class="fas fa-plus me-1"></i>Nouveau</button>
                 <button id="btnExportCurrentExcel" class="btn btn-outline-success btn-sm"><i class="fas fa-file-excel me-1"></i>Exportez</button>
@@ -214,7 +297,13 @@
             </div>
             <div class="modal-body">
                 <div id="modalError" class="modal-error"></div>
-                <form id="recordForm"></form>
+                <div class="record-modal-layout">
+                    <aside id="recordPreview" class="record-preview empty">
+                        <img id="recordPreviewImage" alt="Aperçu">
+                        <div class="record-preview-meta" id="recordPreviewMeta"></div>
+                    </aside>
+                    <form id="recordForm"></form>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Fermer</button>
@@ -225,36 +314,44 @@
 </div>
 
 <div class="modal fade" id="adminAttendanceModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="adminAttendanceModalTitle">Présence</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <input type="hidden" id="admin-attendance-id">
-                <div class="mb-2">
-                    <label class="form-label">Personne</label>
-                    <select id="admin-attendance-person-id" class="form-select"></select>
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">Date</label>
-                    <input id="admin-attendance-date" type="date" class="form-control">
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">Heure entrée</label>
-                    <input id="admin-attendance-first" type="datetime-local" class="form-control">
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">Heure sortie</label>
-                    <input id="admin-attendance-last" type="datetime-local" class="form-control">
-                </div>
-                <div class="mb-2">
-                    <label class="form-label">Source</label>
-                    <select id="admin-attendance-source" class="form-select">
-                        <option value="MANUAL">MANUAL</option>
-                        <option value="AUTO">AUTO</option>
-                    </select>
+                <div class="attendance-modal-layout">
+                    <aside id="attendancePreview" class="record-preview empty">
+                        <img id="attendancePreviewImage" alt="Photo personne">
+                        <div class="record-preview-meta" id="attendancePreviewMeta"></div>
+                    </aside>
+                    <div>
+                        <input type="hidden" id="admin-attendance-id">
+                        <div class="mb-2">
+                            <label class="form-label">Personne</label>
+                            <select id="admin-attendance-person-id" class="form-select"></select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Date</label>
+                            <input id="admin-attendance-date" type="date" class="form-control">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Heure entrée</label>
+                            <input id="admin-attendance-first" type="datetime-local" class="form-control">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Heure sortie</label>
+                            <input id="admin-attendance-last" type="datetime-local" class="form-control">
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Source</label>
+                            <select id="admin-attendance-source" class="form-select">
+                                <option value="MANUAL">MANUAL</option>
+                                <option value="AUTO">AUTO</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -319,17 +416,29 @@
     let mode = 'create';
     let currentEditRow = {};
     let currentViewMode = 'tables';
-    const hiddenCrudTables = new Set(['workers', 'daily_presence', 'person_identities', 'users']);
+    const hiddenCrudTables = new Set(['users']);
     const adminUsersAutoFields = new Set(['role', 'is_active', 'last_login', 'created_at', 'updated_at']);
 
     const recordModal = new bootstrap.Modal(document.getElementById('recordModal'));
     const recordForm = document.getElementById('recordForm');
     const currentTableTitle = document.getElementById('currentTableTitle');
+    const currentTableCaption = document.getElementById('currentTableCaption');
+    const recordPreview = document.getElementById('recordPreview');
+    const recordPreviewImage = document.getElementById('recordPreviewImage');
+    const recordPreviewMeta = document.getElementById('recordPreviewMeta');
     const modalError = document.getElementById('modalError');
     const btnSaveRecord = document.getElementById('btnSaveRecord');
     const genericCrudSection = document.getElementById('genericCrudSection');
     const attendanceCrudSection = document.getElementById('attendanceCrudSection');
     const menuAttendanceCrud = document.getElementById('menuAttendanceCrud');
+
+    function getTableDisplayName(tableName) {
+        const normalized = String(tableName || '').toLowerCase();
+        if (normalized === 'person_identities') return 'Travailleurs';
+        if (normalized === 'workers') return 'Fiches techniques';
+        if (normalized === 'daily_presence') return 'Presence quotidienne DB';
+        return tableName;
+    }
 
     function getUiFields(tableName) {
         const meta = metaByTable[tableName];
@@ -347,6 +456,20 @@
             return columns.filter((c) => !adminUsersAutoFields.has(c));
         }
         return columns;
+    }
+
+    function getPreferredColumns(tableName) {
+        const normalized = String(tableName || '').toLowerCase();
+        if (normalized === 'person_identities') {
+            return ['id', 'full_name', 'uuid', 'worker_profile_id', 'worker_role', 'worker_badge_id'];
+        }
+        if (normalized === 'workers') {
+            return ['id', 'person_full_name', 'person_identity_id', 'badge_id', 'department', 'role', 'name'];
+        }
+        if (normalized === 'daily_presence') {
+            return ['id', 'worker_id', 'worker_name', 'badge_id', 'date', 'first_detection', 'last_detection', 'detection_count'];
+        }
+        return ['id', ...getUiFields(tableName).filter((f) => f !== 'password' && f !== 'password_hash')];
     }
 
     function showModalError(message) {
@@ -415,6 +538,48 @@
             return str.length >= 16 ? str.slice(0, 16) : str;
         }
         return value;
+    }
+
+    function normalizeImagePath(path) {
+        if (!path) return null;
+        const raw = String(path).trim();
+        if (!raw || ['camera_live', 'api_realtime'].includes(raw)) return null;
+        if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/')) return raw;
+        return `/${raw.replace(/^\/+/, '')}`;
+    }
+
+    function resolveRecordPreview(tableName, row = {}) {
+        const normalized = String(tableName || '').toLowerCase();
+        if (normalized === 'detections') {
+            return {
+                src: normalizeImagePath(row.image_path),
+                meta: row.image_path || ''
+            };
+        }
+        if (normalized === 'person_identities' || normalized === 'daily_presence') {
+            return {
+                src: normalizeImagePath(row.identity_photo_path),
+                meta: row.full_name || row.worker_name || row.badge_id || ''
+            };
+        }
+        return {
+            src: normalizeImagePath(row.identity_photo_path),
+            meta: row.identity_photo_path || ''
+        };
+    }
+
+    function setRecordPreview(tableName, row = {}) {
+        const preview = resolveRecordPreview(tableName, row);
+        if (!recordPreview || !recordPreviewImage || !recordPreviewMeta) return;
+        if (!preview.src) {
+            recordPreview.classList.add('empty');
+            recordPreviewImage.removeAttribute('src');
+            recordPreviewMeta.textContent = '';
+            return;
+        }
+        recordPreview.classList.remove('empty');
+        recordPreviewImage.src = preview.src;
+        recordPreviewMeta.textContent = preview.meta || '';
     }
 
     function buildForm(fields, row = {}, readonly = false) {
@@ -498,7 +663,7 @@
         const data = await fetchJson(`/admin/api/${tableName}`);
         const meta = metaByTable[tableName];
         const columns = getUiColumns(tableName, [...meta.columns]);
-        const preferred = ['id', ...getUiFields(tableName).filter((f) => f !== 'password' && f !== 'password_hash')];
+        const preferred = getPreferredColumns(tableName);
         const orderedVisibleCandidates = preferred.filter((c, idx) => preferred.indexOf(c) === idx && columns.includes(c));
         const visibleColumns = orderedVisibleCandidates.slice(0, 4);
         const hiddenColumns = columns.filter((c) => !visibleColumns.includes(c));
@@ -557,7 +722,20 @@
     async function selectTable(tableName) {
         currentTable = tableName;
         switchToTablesMode(tableName);
-        currentTableTitle.innerHTML = `<i class="fas fa-table me-2"></i>${tableName}`;
+        const normalized = String(tableName || '').toLowerCase();
+        const isWorkersTable = normalized === 'person_identities';
+        const isTechnicalSheetTable = normalized === 'workers';
+        const isDailyPresenceTable = normalized === 'daily_presence';
+        currentTableTitle.innerHTML = `<i class="fas fa-table me-2"></i>${getTableDisplayName(tableName)}`;
+        if (currentTableCaption) {
+            currentTableCaption.textContent = isWorkersTable
+                ? 'Creer, modifier, consulter et supprimer les travailleurs identifies par le systeme.'
+                : isTechnicalSheetTable
+                    ? 'Associer et completer les fiches techniques liees aux travailleurs identifies.'
+                    : isDailyPresenceTable
+                        ? 'Consulter les lignes de presence quotidienne historiques avec badge, detections et conformite.'
+                        : 'Gestion CRUD responsive avec les styles existants.';
+        }
         await loadRows(tableName);
     }
 
@@ -573,7 +751,7 @@
             const btn = document.createElement('button');
             btn.className = 'table-pill';
             btn.dataset.table = t.table;
-            btn.textContent = t.table;
+            btn.textContent = getTableDisplayName(t.table);
             btn.onclick = () => selectTable(t.table);
             nav.appendChild(btn);
         });
@@ -598,6 +776,7 @@
         editingId = null;
         currentEditRow = {};
         hideModalError();
+        setRecordPreview(currentTable, {});
         const fields = getUiFields(currentTable);
         buildForm(fields, {}, false);
         document.getElementById('recordModalTitle').textContent = `Créer - ${currentTable}`;
@@ -612,6 +791,7 @@
         hideModalError();
         const fields = getUiFields(currentTable);
         const data = await fetchJson(`/admin/api/${currentTable}/${id}`);
+        setRecordPreview(currentTable, data.row || {});
         buildForm(fields, data.row, true);
         document.getElementById('recordModalTitle').textContent = `Détails - ${currentTable} #${id}`;
         document.getElementById('btnSaveRecord').classList.add('d-none');
@@ -625,6 +805,7 @@
         const fields = getUiFields(currentTable);
         const data = await fetchJson(`/admin/api/${currentTable}/${id}`);
         currentEditRow = data.row || {};
+        setRecordPreview(currentTable, currentEditRow);
         buildForm(fields, data.row, false);
         document.getElementById('recordModalTitle').textContent = `Modifier - ${currentTable} #${id}`;
         document.getElementById('btnSaveRecord').classList.remove('d-none');
@@ -732,6 +913,9 @@
     let adminAttendancePersons = [];
     const adminAttendanceModal = new bootstrap.Modal(document.getElementById('adminAttendanceModal'));
     const adminPersonModal = new bootstrap.Modal(document.getElementById('adminPersonModal'));
+    const attendancePreview = document.getElementById('attendancePreview');
+    const attendancePreviewImage = document.getElementById('attendancePreviewImage');
+    const attendancePreviewMeta = document.getElementById('attendancePreviewMeta');
 
     function adminToInputDateTime(isoValue) {
         if (!isoValue) return '';
@@ -758,6 +942,20 @@
         if (!path) return '-';
         const normalized = String(path).replace(/^\/+/, '');
         return `<a href="/${normalized}" target="_blank" rel="noopener">Voir</a>`;
+    }
+
+    function adminAttendanceSetPreview(row = null) {
+        if (!attendancePreview || !attendancePreviewImage || !attendancePreviewMeta) return;
+        const src = normalizeImagePath(row?.identity_photo_path);
+        if (!src) {
+            attendancePreview.classList.add('empty');
+            attendancePreviewImage.removeAttribute('src');
+            attendancePreviewMeta.textContent = '';
+            return;
+        }
+        attendancePreview.classList.remove('empty');
+        attendancePreviewImage.src = src;
+        attendancePreviewMeta.textContent = row?.full_name || row?.person_uuid || '';
     }
 
     async function adminAttendanceFetchJson(url, options = {}) {
@@ -850,6 +1048,7 @@
         document.getElementById('admin-attendance-first').value = adminToInputDateTime(now.toISOString());
         document.getElementById('admin-attendance-last').value = adminToInputDateTime(now.toISOString());
         document.getElementById('admin-attendance-source').value = 'MANUAL';
+        adminAttendanceSetPreview(null);
         adminAttendanceModal.show();
     }
 
@@ -863,6 +1062,7 @@
         document.getElementById('admin-attendance-first').value = adminToInputDateTime(row.first_seen_at);
         document.getElementById('admin-attendance-last').value = adminToInputDateTime(row.last_seen_at);
         document.getElementById('admin-attendance-source').value = row.source || 'MANUAL';
+        adminAttendanceSetPreview(row);
         adminAttendanceModal.show();
     };
 
